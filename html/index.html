@@ -1,0 +1,178 @@
+<!-- 
+    Mini-Ledger Bancário
+
+    Este é um exemplo simples de uma página HTML que simula um pequeno sistema de controle financeiro.
+    A estrutura da página possui:
+
+    - Cabeçalho (header): título do sistema e mensagem de boas-vindas
+    - Navegação (nav): atalhos para ações da conta
+    - Conteúdo principal (main):
+        • resumo da conta com saldo
+        • formulário para cadastrar nova transação
+        • tabela com histórico de transações
+    - Rodapé (footer): informações finais da página
+
+    O objetivo é demonstrar a organização semântica do HTML e elementos básicos
+    como formulários, tabelas e seções.
+-->
+
+<!DOCTYPE html> <!-- Define que o documento usa HTML5 -->
+
+<html lang="pt-BR"> <!-- Tag raiz do HTML e define o idioma da página -->
+
+<head>
+    <meta charset="UTF-8"> <!-- Permite usar acentos e caracteres especiais -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <!-- Faz a página se adaptar a telas de celular -->
+
+    <title>Meu Mini-Ledger Bancário</title> <!-- Título exibido na aba do navegador -->
+</head>
+
+<body> <!-- Todo o conteúdo visível da página fica dentro do body -->
+
+    <!-- Cabeçalho da página -->
+    <header>
+        <h1>Mini-Ledger</h1> <!-- Título principal -->
+        <p>Bem-vindo ao seu sistema de controle financeiro.</p> <!-- Texto de introdução -->
+    </header>
+
+    <!-- Menu de navegação -->
+    <nav>
+        <h3>Ações da Conta</h3>
+        
+        <ul> <!-- Lista não ordenada -->
+            <li><a href="#">Nova Transferência</a></li> <!-- Link de navegação -->
+            <li><a href="#">Pagar Boleto</a></li>
+            <li><a href="#">Extrato Completo</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo principal da página -->
+    <main>
+        
+        <!-- Seção que mostra o saldo da conta -->
+        <section>
+            <h2>Resumo da Conta</h2>
+            <p>Saldo Atual: <span>R$ 1.500,00</span></p> 
+            <!-- span usado para destacar o valor do saldo -->
+        </section>
+
+        <hr> <!-- Linha horizontal para separar conteúdos -->
+
+        <!-- Seção com formulário para criar nova transação -->
+        <section>
+            <h2>Nova Transação</h2>
+            
+            <!-- Formulário para envio de dados -->
+            <form action="#" method="POST">
+                
+                <!-- Campo de data -->
+                <div>
+                    <label for="data">Data:</label> 
+                    <!-- label conecta texto ao campo de entrada -->
+                    
+                    <input type="date" id="data" name="data" required>
+                    <!-- Campo para selecionar data -->
+                </div>
+                <br>
+                
+                <!-- Campo de descrição -->
+                <div>
+                    <label for="descricao">Descrição:</label>
+                    
+                    <input 
+                        type="text" 
+                        id="descricao" 
+                        name="descricao" 
+                        placeholder="Ex: Conta de Luz" 
+                        required>
+                        <!-- Campo de texto com exemplo -->
+                </div>
+                <br>
+                
+                <!-- Campo para selecionar o tipo da transação -->
+                <div>
+                    <label for="tipo">Tipo:</label>
+                    
+                    <select id="tipo" name="tipo" required>
+                        <!-- Menu suspenso -->
+                        
+                        <option value="">Selecione...</option>
+                        <option value="credito">Crédito</option>
+                        <option value="debito">Débito</option>
+                    </select>
+                </div>
+                <br>
+                
+                <!-- Campo para valor da transação -->
+                <div>
+                    <label for="valor">Valor (R$):</label>
+                    
+                    <input 
+                        type="number" 
+                        id="valor" 
+                        name="valor" 
+                        step="0.01" 
+                        min="0.01" 
+                        required>
+                        <!-- Campo numérico permitindo centavos -->
+                </div>
+                <br>
+                
+                <!-- Botão para enviar o formulário -->
+                <button type="submit">Adicionar Transação</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <!-- Seção com histórico de transações -->
+        <section>
+            <h2>Histórico de Transações</h2>
+            
+            <!-- Tabela para exibir dados -->
+            <table border="1">
+                
+                <!-- Cabeçalho da tabela -->
+                <thead>
+                    <tr> <!-- Linha -->
+                        <th>Data</th> <!-- Coluna de título -->
+                        <th>Descrição</th>
+                        <th>Tipo</th>
+                        <th>Valor (R$)</th>
+                    </tr>
+                </thead>
+                
+                <!-- Corpo da tabela -->
+                <tbody>
+                    
+                    <!-- Primeira transação -->
+                    <tr>
+                        <td>10/03/2026</td>
+                        <td>Salário</td>
+                        <td>Crédito</td>
+                        <td>5.000,00</td>
+                    </tr>
+
+                    <!-- Segunda transação -->
+                    <tr>
+                        <td>12/03/2026</td>
+                        <td>Conta de Luz</td>
+                        <td>Débito</td>
+                        <td>-150,00</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Rodapé da página -->
+    <footer>
+        <p>&copy; 2026 Meu Mini-Ledger. Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
