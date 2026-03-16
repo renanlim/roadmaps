@@ -1,0 +1,249 @@
+/* 
+=========================================
+ESTILO DO SISTEMA MINI-LEDGER
+=========================================
+
+Este arquivo CSS define toda a aparência visual do sistema financeiro.
+
+Ele controla:
+- cores
+- espaçamento
+- tipografia
+- layout
+- responsividade
+
+A estrutura do CSS está organizada em seções:
+
+1. Variáveis globais de cor (facilitam manutenção)
+2. Reset e configurações base da página
+3. Estilização do cabeçalho com gradiente
+4. Destaque de informações importantes
+5. Estilização da tabela de transações
+6. Layout do formulário com Flexbox
+7. Responsividade para telas menores
+
+A ideia é manter o código organizado e fácil de alterar no futuro.
+*/
+
+/* =========================================
+   1. CSS Variables (Custom Properties)
+   ========================================= */
+
+/* 
+:root representa o elemento raiz do documento HTML.
+Aqui declaramos variáveis CSS reutilizáveis para cores e estilos.
+Isso facilita manutenção do design.
+*/
+:root {
+    --cor-fundo: #f4f7f6; /* Cor de fundo da página */
+    --cor-texto: #333; /* Cor padrão do texto */
+    --cor-primaria: #2c3e50; /* Cor principal do sistema */
+    --cor-secundaria: #3498db; /* Cor usada em botões e destaques */
+    --cor-secundaria-hover: #2980b9; /* Cor do botão ao passar o mouse */
+    --cor-sucesso: #27ae60; /* Cor usada para valores positivos */
+    --cor-alerta: #e74c3c; /* Cor usada para alertas ou valores negativos */
+    --sombra-padrao: 0 8px 16px rgba(0,0,0,0.1); /* Sombra padrão de elementos */
+}
+
+/* =========================================
+   2. Reset e Configurações Base
+   ========================================= */
+
+/* 
+Estilo geral do corpo da página.
+Aqui definimos fonte, cor e espaçamento base.
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte do site */
+    background-color: var(--cor-fundo); /* Cor de fundo usando variável */
+    color: var(--cor-texto); /* Cor padrão do texto */
+    margin: 0; /* Remove margem padrão do navegador */
+    padding: 20px; /* Espaçamento interno da página */
+}
+
+/* 
+Área principal onde fica o conteúdo.
+Criamos um "card" centralizado.
+*/
+main {
+    background-color: white; /* Fundo branco para o conteúdo */
+    max-width: 900px; /* Largura máxima da página */
+    margin: 0 auto; /* Centraliza horizontalmente */
+    padding: 30px; /* Espaçamento interno */
+    border-radius: 12px; /* Bordas arredondadas */
+
+    /* Aplicação da sombra definida nas variáveis */
+    box-shadow: var(--sombra-padrao); 
+}
+
+/* =========================================
+   3. Background Gradients & Text Styling
+   ========================================= */
+
+/* 
+Estilização do cabeçalho da página.
+*/
+header {
+    text-align: center; /* Centraliza o texto */
+    margin-bottom: 40px; /* Espaço abaixo do header */
+    padding: 20px;
+
+    /* Gradiente entre duas cores */
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+
+    color: white; /* Texto branco */
+    border-radius: 8px; /* Cantos arredondados */
+    box-shadow: var(--sombra-padrao); /* Sombra */
+}
+
+/* Estilo específico do título dentro do header */
+header h1 { 
+    margin: 0 0 10px 0; /* Remove margens padrão e define espaço inferior */
+    color: white; /* Garante que fique branco sobre o gradiente */
+}
+
+/* =========================================
+   4. Destaques de Informações
+   ========================================= */
+
+/* 
+Classe usada para destacar o saldo da conta.
+*/
+.saldo-destaque {
+    font-size: 1.8em; /* Aumenta tamanho da fonte */
+    font-weight: bold; /* Texto em negrito */
+    color: var(--cor-sucesso); /* Cor verde indicando saldo positivo */
+}
+
+/* =========================================
+   5. Tabelas (Borders & Pseudo-classes)
+   ========================================= */
+
+/* Estilo geral da tabela */
+table {
+    width: 100%; /* Tabela ocupa toda largura */
+    border-collapse: collapse; /* Remove espaços entre bordas */
+    margin-top: 15px; /* Espaço acima da tabela */
+}
+
+/* Estilo das células */
+th, td {
+    padding: 15px; /* Espaçamento interno */
+    text-align: left; /* Texto alinhado à esquerda */
+    border-bottom: 1px solid #eee; /* Linha separadora */
+}
+
+/* Cabeçalho da tabela */
+th {
+    background-color: var(--cor-primaria); /* Cor de fundo */
+    color: white; /* Texto branco */
+}
+
+/* 
+Pseudo-classe hover.
+Ativa quando o mouse passa sobre a linha da tabela.
+*/
+tr:hover {
+    background-color: #f1f5f8;
+}
+
+/* =========================================
+   6. Formulários, Flexbox e Transições
+   ========================================= */
+
+/* 
+Container que organiza os campos do formulário.
+Flexbox permite alinhar elementos facilmente.
+*/
+.linha-form {
+    display: flex; /* Ativa layout flexível */
+    gap: 15px; /* Espaçamento entre campos */
+    align-items: flex-end; /* Alinha na base */
+    margin-bottom: 20px;
+}
+
+/* Cada campo ocupa espaço proporcional */
+.linha-form > div {
+    flex: 1; 
+}
+
+/* Estilo padrão dos campos de entrada */
+input, select {
+    width: 100%; /* Ocupa toda largura do container */
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc; /* Borda cinza */
+    border-radius: 6px;
+    box-sizing: border-box; /* Mantém tamanho consistente */
+
+    /* Transição suave quando o usuário interage */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 
+Pseudo-classe focus.
+Ativa quando o usuário clica no campo.
+*/
+input:focus, select:focus {
+    outline: none; /* Remove contorno padrão */
+    border-color: var(--cor-secundaria); /* Borda azul */
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.3); /* Brilho suave */
+}
+
+/* Estilo do botão */
+button {
+    background-color: var(--cor-secundaria); /* Cor azul */
+    color: white;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer; /* Mostra cursor de clique */
+    width: 100%;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 10px;
+
+    /* Transições suaves para hover e clique */
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+/* Cor do botão ao passar o mouse */
+button:hover {
+    background-color: var(--cor-secundaria-hover);
+}
+
+/* 
+Pseudo-classe active.
+Cria efeito de botão sendo pressionado.
+*/
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   7. Responsiveness (Media Queries)
+   ========================================= */
+
+/* 
+Media Query detecta tamanho da tela.
+Quando for menor que 768px (celulares/tablets),
+aplica estilos diferentes.
+*/
+@media (max-width: 768px) {
+
+    .linha-form {
+        /* Campos passam de linha para coluna */
+        flex-direction: column; 
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .linha-form > div {
+        margin-bottom: 15px;
+    }
+
+    /* Reduz padding do container em telas pequenas */
+    main {
+        padding: 15px;
+    }
+}
