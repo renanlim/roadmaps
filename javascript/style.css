@@ -1,0 +1,277 @@
+/*
+===================================================================================
+FOLHA DE ESTILOS PRINCIPAL (style.css)
+===================================================================================
+
+Este arquivo atua como a "Pele e Roupa" da nossa aplicação.
+Ele utiliza o conceito de External CSS (CSS Externo) para separar totalmente a 
+apresentação visual da estrutura (HTML).
+
+Responsabilidades principais:
+1. Definir a identidade visual (Cores, Fontes) usando Variáveis (CSS Variables).
+2. Estruturar o layout da página usando Flexbox e o Box Model.
+3. Criar interatividade visual através de Pseudo-classes (:hover, :focus, :active).
+4. Garantir que a aplicação funcione em celulares através de Responsividade (Media Queries).
+===================================================================================
+*/
+
+/* =========================================
+   1. CSS VARIABLES (Custom Properties)
+   ========================================= */
+/* O seletor ':root' atinge o elemento raiz do documento (o <html>).
+   Definir variáveis aqui é o equivalente a criar constantes globais no C#.
+   Isso garante consistência: se o banco mudar sua identidade visual, 
+   nós alteramos apenas este bloco e o site inteiro se adapta automaticamente.
+*/
+:root {
+    --cor-fundo: #f4f7f6; /* Cor de fundo principal (cinza bem claro) */
+    --cor-texto: #333; /* Cor do texto (quase preto, melhor para leitura que o preto puro) */
+    --cor-primaria: #2c3e50; /* Azul marinho escuro */
+    --cor-secundaria: #3498db; /* Azul vibrante para botões e destaques */
+    --cor-secundaria-hover: #2980b9; /* Azul levemente mais escuro para o efeito de mouse por cima */
+    --cor-sucesso: #27ae60; /* Verde para saldos positivos */
+    --cor-alerta: #e74c3c; /* Vermelho para saldos negativos e botões de exclusão */
+    --sombra-padrao: 0 8px 16px rgba(0,0,0,0.1); /* Efeito de profundidade reutilizável (Box Shadow) */
+}
+
+/* =========================================
+   2. ELEMENT SELECTORS E O BOX MODEL BASE
+   ========================================= */
+/* Seletor de Elemento: 'body' afeta a página inteira.
+*/
+body {
+    /* Text Styling: Define a família de fontes (Typography). O navegador tenta a primeira, se não tiver, tenta a próxima. */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    /* Box Model: Zera a margem padrão que os navegadores costumam aplicar ao body */
+    margin: 0;
+    /* Box Model: Adiciona um respiro interno em volta de toda a página */
+    padding: 20px;
+}
+
+/* Estiliza a tag <main> que engloba o nosso "cartão" central do aplicativo.
+*/
+main {
+    background-color: white;
+    /* Box Model: Impede que o cartão estique infinitamente em telas ultra-wide */
+    max-width: 900px;
+    /* Box Model: O '0 auto' nas margens horizontais centraliza perfeitamente o elemento na tela */
+    margin: 0 auto;
+    padding: 30px;
+    /* Arredonda as quinas do cartão */
+    border-radius: 12px;
+    /* Aplica a variável de sombra para dar um efeito de "flutuação" sobre o fundo cinza */
+    box-shadow: var(--sombra-padrao); 
+}
+
+/* =========================================
+   3. BACKGROUND GRADIENTS E TEXT STYLING
+   ========================================= */
+header {
+    /* Text Alignment: Centraliza todo o texto dentro do cabeçalho */
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px;
+    
+    /* Background Gradient: Cria um efeito de transição de cor do canto superior esquerdo para o inferior direito */
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-secundaria));
+    color: white;
+    border-radius: 8px;
+    box-shadow: var(--sombra-padrao);
+}
+
+header h1 { 
+    /* Box Model Shorthand: margin: top right bottom left (neste caso, zera tudo e adiciona 10px em baixo) */
+    margin: 0 0 10px 0; 
+    color: white; /* Sobrescreve a cor do body (Exemplo de Cascading Order / Specificity) */
+}
+
+/* =========================================
+   4. CLASS SELECTORS E TIPOGRAFIA
+   ========================================= */
+/* Seletor de Classe: O ponto '.' indica que estamos mirando no atributo class="saldo-destaque" 
+*/
+.saldo-destaque {
+    font-size: 1.8em; /* Tamanho da fonte relativo (1.8x maior que o texto normal) */
+    font-weight: bold; /* Deixa o texto em negrito */
+    color: var(--cor-sucesso); /* Inicia verde por padrão */
+}
+
+/* =========================================
+   5. TABELAS (Borders & Pseudo-classes)
+   ========================================= */
+table {
+    width: 100%;
+    /* Remove o espaçamento duplo irritante que os navegadores colocam entre as bordas das tabelas */
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    /* Aplica uma linha sutil na base de cada linha da tabela */
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background-color: var(--cor-primaria);
+    color: white;
+}
+
+/* Pseudo-classe: tr:hover
+   Quando o usuário passa o rato por cima de uma linha da tabela (tr), 
+   o fundo muda ligeiramente de cor, ajudando os olhos a não se perderem nos dados.
+*/
+tr:hover {
+    background-color: #f1f5f8;
+}
+
+/* =========================================
+   6. FORMULÁRIOS, FLEXBOX E TRANSIÇÕES
+   ========================================= */
+/* Layouts: Flexbox
+   Transforma a div que engloba os inputs em um contêiner flexível, 
+   alinhando os campos lado a lado em vez de um debaixo do outro.
+*/
+.linha-form {
+    display: flex; /* Ativa o poder do Flexbox */
+    gap: 15px; /* Adiciona espaçamento uniforme entre os elementos filhos */
+    align-items: flex-end; /* Alinha os campos pela base (útil caso os labels tenham linhas duplas) */
+    margin-bottom: 20px;
+}
+
+/* O seletor '>' atinge APENAS os filhos diretos da .linha-form (as divs dos inputs) */
+.linha-form > div {
+    /* Manda todos os campos crescerem e ocuparem proporções iguais do espaço disponível */
+    flex: 1; 
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    /* Box Sizing: Impede que o 'padding' adicione largura extra e quebre o layout */
+    box-sizing: border-box;
+    
+    /* Animations & Transitions: 
+       Avisa ao navegador que, se a borda ou a sombra mudarem de valor, 
+       isso deve acontecer de forma suave ao longo de 0.3 segundos (ease).
+    */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Pseudo-classe: :focus 
+   Ativada quando o usuário clica dentro do campo de texto para digitar.
+   Fornece feedback visual claro de onde o cursor está.
+*/
+input:focus, select:focus {
+    outline: none; /* Remove a borda padrão e feia do navegador */
+    border-color: var(--cor-secundaria); /* Muda a borda para o nosso azul */
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.3); /* Cria um brilho azul em volta */
+}
+
+button {
+    background-color: var(--cor-secundaria);
+    color: white;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer; /* Muda o cursor para "mãozinha" indicando que é clicável */
+    width: 100%;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 10px;
+    /* Prepara as transições para a cor e para a transformação de tamanho */
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+/* Pseudo-classe: :hover - ativada ao passar o mouse por cima */
+button:hover {
+    background-color: var(--cor-secundaria-hover);
+}
+
+/* Pseudo-classe: :active - ativada no milissegundo em que o botão é pressionado.
+   O 'transform: scale' diminui o botão em 2%, dando um feedback tátil de clique realista.
+*/
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   7. RESPONSIVENESS (Media Queries)
+   ========================================= */
+/* Media Queries são regras condicionais. 
+   O CSS abaixo SÓ É APLICADO se a tela do dispositivo tiver no máximo 768px de largura (Smartphones e Tablets).
+*/
+@media (max-width: 768px) {
+    .linha-form {
+        /* Pega o Flexbox que estava alinhado em linha, e força-o a virar uma coluna empilhada */
+        flex-direction: column; 
+        align-items: stretch; /* Estica os campos para ocuparem 100% da largura do celular */
+        gap: 0; /* Removemos o gap pois usaremos margin-bottom nos filhos agora */
+    }
+
+    .linha-form > div {
+        margin-bottom: 15px; /* Devolve o espaçamento vertical entre os campos */
+    }
+
+    main {
+        padding: 15px; /* Reduzimos o padding do cartão principal para ganhar espaço de tela no celular */
+    }
+}
+
+/* =========================================
+   8. ESTILOS DO MODAL CUSTOMIZADO
+   ========================================= */
+/* A '.modal-overlay' atua como a película escura que cobre o site inteiro.
+*/
+.modal-overlay {
+    /* Position Fixed: Arranca o elemento do fluxo normal e prende-o na tela, mesmo se o usuário rolar a página */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Preto com 60% de opacidade */
+    
+    /* Usamos Flexbox para garantir que o "cartão" branco do modal fique exatamento no centro da tela */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Z-Index: Controla a profundidade (Stacking Context). Garante que o modal fique por cima de tudo no site (1000 camadas acima) */
+    z-index: 1000;
+    transition: opacity 0.3s ease;
+}
+
+/* Classe de Controle de Estado. 
+   O JavaScript adiciona e remove esta classe para fazer o modal aparecer e sumir.
+*/
+.modal-oculto {
+    opacity: 0; /* Fica totalmente transparente */
+    pointer-events: none; /* Impede que o usuário consiga clicar nos botões invisíveis acidentalmente */
+}
+
+/* O cartão branco que guarda o conteúdo do modal.
+*/
+.modal-conteudo {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    
+    /* Transforms: Inicia na posição normal (Eixo Y zerado) */
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+}
+
+/* Quando o modal recebe a classe 'oculto', além de ficar transparente, 
+   o cartão sobe 20 pixels no eixo Y (translateY).
+   Isso cria o efeito visual de que o modal está a "cair" na tela quando é aberto!
+*/
+.modal-oculto .modal-conteudo {
+    transform: translateY(-20px);
+}
