@@ -1,238 +1,325 @@
 <!DOCTYPE html>
+<!-- Define que o documento usa HTML5 -->
+
 <html lang="pt-BR">
+<!-- Início do documento HTML e define o idioma como português do Brasil -->
+
 <head>
     <meta charset="UTF-8">
+    <!-- Define a codificação de caracteres para UTF-8 (permite acentos, ç, etc) -->
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Faz o site se adaptar a telas menores como celulares (responsividade) -->
+
     <title>Meu Mini-Ledger Bancário</title>
+    <!-- Título da página que aparece na aba do navegador -->
 
     <link rel="stylesheet" href="style.css">
-
+    <!-- Importa o arquivo CSS externo que contém os estilos da página -->
 </head>
-<!-- <style>
-        /* 1. Seletores de Elemento (Afeta a página toda) */
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6; /* Cor de fundo cinza claro */
-            color: #333; /* Cor do texto principal */
-            margin: 0;   /* Remove as margens padrão do navegador */
-            padding: 20px;
-        }
 
-        /* 2. O Box Model em ação nos containers */
-        main {
-            background-color: white;
-            max-width: 800px;
-            margin: 0 auto; /* Centraliza a caixa na tela */
-            padding: 30px;
-            border-radius: 8px; /* Arredonda as bordas */
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Sombra suave */
-        }
+<!--
+Esse bloco inteiro de CSS foi comentado.
+Provavelmente foi usado antes do style.css.
+Ele mostra estilos como cores, layout, tabela, flexbox etc.
+-->
 
-        /* 3. Estilizando Textos e Cabeçalhos */
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        h1 { color: #2c3e50; }
-        
-        /* 4. Estilizando o Resumo da Conta */
-        .saldo-destaque {
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #27ae60; /* Verde para saldo positivo */
-        }
-
-        /* 5. Estilizando a Tabela (Table, Borders, Padding) */
-        table {
-            width: 100%;
-            border-collapse: collapse; /* Remove o espaço duplo entre as bordas */
-            margin-top: 15px;
-        }
-
-        th, td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid #ddd; /* Linha sutil separando os dados */
-        }
-
-        th {
-            background-color: #2c3e50;
-            color: white;
-        }
-
-        /* Pseudo-classe para efeito "Zebrado" na tabela */
-        tr:nth-child(even) {
-            background-color: #f9f9f9;
-        }
-
-        /* 6. Estilizando o Formulário (Inputs e Botões) */
-        input, select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box; /* Garante que o padding não quebre a largura */
-        }
-
-        button {
-            background-color: #3498db; /* Azul bancário */
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            width: 100%;
-            font-size: 1em;
-            margin-top: 15px;
-        }
-
-        /* Pseudo-classe para interatividade do mouse */
-        button:hover {
-            background-color: #2980b9;
-        }
-
-        /* 7. Flexbox para o Formulário */
-        .linha-form {
-            display: flex; /* Ativa o modo Flexbox */
-            gap: 15px; /* Cria um espaçamento uniforme entre os campos */
-            align-items: flex-end; /* Alinha os itens pela base, útil se os labels tiverem alturas diferentes */
-            margin-bottom: 15px; /* Dá um respiro antes do botão */
-        }
-
-        /* Faz com que todos os campos dentro da linha cresçam e ocupem o mesmo espaço */
-        .linha-form > div {
-            flex: 1; 
-        }
-    </style> -->
 <body>
+<!-- Corpo da página: tudo que aparece visualmente para o usuário -->
 
     <header>
+        <!-- Cabeçalho principal do sistema -->
+
         <h1>Mini-Ledger</h1>
+        <!-- Título do sistema -->
+
         <p>Bem-vindo ao seu sistema de controle financeiro.</p>
+        <!-- Pequena descrição para o usuário -->
     </header>
 
+
     <nav>
+        <!-- Área de navegação com ações rápidas -->
+
         <h3>Ações da Conta</h3>
+
         <ul>
-            <li><a href="#" id="btn-transferencia">Nova Transferência</a></li>
-            <li><a href="#" id="btn-boleto">Pagar Boleto</a></li>
-            <li><a href="#tabela-transacoes">Extrato Completo</a></li>
+            <!-- Lista de ações -->
+
+            <li>
+                <a href="#" id="btn-transferencia">Nova Transferência</a>
+                <!-- Botão/Link que provavelmente abre um modal de transferência -->
+            </li>
+
+            <li>
+                <a href="#" id="btn-boleto">Pagar Boleto</a>
+                <!-- Botão para pagar boleto -->
+            </li>
+
+            <li>
+                <a href="#tabela-transacoes">Extrato Completo</a>
+                <!-- Link que leva direto para a tabela de transações -->
+            </li>
+
         </ul>
     </nav>
 
+
     <main>
-        
+        <!-- Conteúdo principal da aplicação -->
+
         <section>
+            <!-- Seção de resumo da conta -->
+
             <h2>Resumo da Conta</h2>
-            <p>Saldo Atual: <span class="saldo-destaque">R$ 0,00</span> <small id="saldo-dolar" style="color: #7f8c8d; margin-left: 10px; font-weight: bold;"></small></p>
+
+            <p>
+                Saldo Atual: 
+                <span class="saldo-destaque">R$ 0,00</span>
+                <!-- Local onde o saldo principal será exibido -->
+
+                <small id="saldo-dolar" 
+                style="color: #7f8c8d; margin-left: 10px; font-weight: bold;">
+                </small>
+                <!-- Mostra o saldo convertido em dólar -->
+            </p>
+
         </section>
 
+
         <hr>
+        <!-- Linha horizontal para separar as seções -->
+
 
         <section>
+            <!-- Seção para criação de nova transação -->
+
             <h2>Nova Transação</h2>
+
             <form id="form-transacao" action="#" method="POST">
-                
+            <!-- Formulário que envia os dados da transação -->
+
                 <div class="linha-form">
-                    
+                <!-- Container usado com flexbox para alinhar os campos -->
+
                     <div>
                         <label for="data">Data:</label>
+                        <!-- Texto do campo -->
+
                         <input type="date" id="data" name="data" required>
+                        <!-- Campo para selecionar data -->
                     </div>
-                    
+
                     <div>
                         <label for="descricao">Descrição:</label>
-                        <input type="text" id="descricao" name="descricao" placeholder="Ex: Conta de Luz" required>
+
+                        <input 
+                            type="text" 
+                            id="descricao" 
+                            name="descricao" 
+                            placeholder="Ex: Conta de Luz" 
+                            required
+                        >
+                        <!-- Campo para descrição da transação -->
                     </div>
-                    
+
                     <div>
                         <label for="tipo">Tipo:</label>
+
                         <select id="tipo" name="tipo" required>
+                        <!-- Lista de seleção do tipo de transação -->
+
                             <option value="">Selecione...</option>
                             <option value="credito">Crédito</option>
                             <option value="debito">Débito</option>
+
                         </select>
                     </div>
-                    
+
                     <div>
                         <label for="valor">Valor (R$):</label>
-                        <input type="number" id="valor" name="valor" step="0.01" min="0.01" required>
+
+                        <input 
+                            type="number" 
+                            id="valor" 
+                            name="valor" 
+                            step="0.01" 
+                            min="0.01" 
+                            required
+                        >
+                        <!-- Campo numérico para valor da transação -->
                     </div>
 
-                </div> <button type="submit">Adicionar Transação</button>
+                </div>
+
+                <button type="submit">
+                    Adicionar Transação
+                </button>
+                <!-- Botão que envia o formulário -->
+
             </form>
         </section>
 
+
         <hr>
 
+
         <section>
+            <!-- Seção de estatísticas financeiras -->
+
             <h2>Inteligência Financeira (Débitos)</h2>
-            <div id="painel-estatisticas" style="background-color: #f1f5f8; padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid var(--cor-secundaria);">
+
+            <div 
+            id="painel-estatisticas" 
+            style="
+                background-color: #f1f5f8;
+                padding: 20px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+                border-left: 5px solid var(--cor-secundaria);
+            ">
+                <!-- Painel que será preenchido pelo JavaScript -->
+
                 <p>Calculando estatísticas...</p>
+                <!-- Texto temporário enquanto calcula -->
             </div>
+
         </section>
 
+
         <hr>
 
+
         <section>
+            <!-- Seção com histórico de transações -->
+
             <h2>Histórico de Transações</h2>
+
             <table border="1">
+            <!-- Tabela que mostra todas as movimentações -->
+
                 <thead>
+                    <!-- Cabeçalho da tabela -->
+
                     <tr>
                         <th>Data</th>
                         <th>Descrição</th>
                         <th>Tipo</th>
                         <th>Valor (R$)</th>
-                        <th>Ações</th> </tr>
+                        <th>Ações</th>
+                        <!-- Coluna para botões como excluir ou editar -->
+                    </tr>
+
                 </thead>
+
                 <tbody id="tabela-transacoes">
+                <!-- Corpo da tabela (JS vai inserir linhas aqui) -->
+
                     <tr>
                         <td>10/03/2026</td>
                         <td>Salário</td>
                         <td>Crédito</td>
                         <td>5.000,00</td>
                     </tr>
+
                     <tr>
                         <td>12/03/2026</td>
                         <td>Conta de Luz</td>
                         <td>Débito</td>
                         <td>-150,00</td>
                     </tr>
+
                 </tbody>
+
             </table>
+
         </section>
 
     </main>
 
+
     <footer>
+        <!-- Rodapé da página -->
+
         <p>&copy; 2026 Meu Mini-Ledger. Todos os direitos reservados.</p>
     </footer>
 
-    <script type="module" src="main.js"></script>
 
+    <script type="module" src="main.js"></script>
+    <!-- Importa o arquivo JavaScript principal da aplicação -->
+    <!-- type="module" permite usar import/export no JS -->
+
+
+    <!-- MODAL (janela popup para ações como transferência ou boleto) -->
     <div id="modal-acao" class="modal-overlay modal-oculto">
+
         <div class="modal-conteudo">
+            <!-- Conteúdo interno do modal -->
+
             <h2 id="modal-titulo">Título da Ação</h2>
-            <p id="modal-erro" style="color: var(--cor-alerta); display: none; font-weight: bold; margin-bottom: 15px;"></p>
-            
+            <!-- Título que será alterado via JavaScript -->
+
+            <p 
+            id="modal-erro" 
+            style="
+                color: var(--cor-alerta);
+                display: none;
+                font-weight: bold;
+                margin-bottom: 15px;
+            ">
+            </p>
+            <!-- Área para mostrar mensagens de erro -->
+
+
             <form id="form-modal">
+            <!-- Formulário dentro do modal -->
+
                 <div style="margin-bottom: 15px;">
-                    <label id="modal-label-1" for="modal-input-1">Campo 1:</label>
+                    <label id="modal-label-1" for="modal-input-1">
+                        Campo 1:
+                    </label>
+
                     <input type="text" id="modal-input-1" required>
+                    <!-- Campo dinâmico (ex: conta destino ou código do boleto) -->
                 </div>
+
                 <div style="margin-bottom: 20px;">
-                    <label for="modal-input-valor">Valor (R$):</label>
-                    <input type="number" id="modal-input-valor" step="0.01" min="0.01" required>
+                    <label for="modal-input-valor">
+                        Valor (R$):
+                    </label>
+
+                    <input 
+                        type="number" 
+                        id="modal-input-valor" 
+                        step="0.01" 
+                        min="0.01" 
+                        required
+                    >
+                    <!-- Campo de valor da operação -->
                 </div>
-                
+
                 <div style="display: flex; gap: 10px;">
-                    <button type="button" id="btn-cancelar-modal" style="background-color: #95a5a6;">Cancelar</button>
-                    <button type="submit" id="btn-confirmar-modal">Confirmar</button>
+                    <!-- Container dos botões -->
+
+                    <button 
+                        type="button" 
+                        id="btn-cancelar-modal" 
+                        style="background-color: #95a5a6;"
+                    >
+                        Cancelar
+                    </button>
+                    <!-- Botão que fecha o modal -->
+
+                    <button type="submit" id="btn-confirmar-modal">
+                        Confirmar
+                    </button>
+                    <!-- Botão que executa a ação -->
                 </div>
+
             </form>
+
         </div>
+
     </div>
 
 </body>
